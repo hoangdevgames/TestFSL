@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSL Callback Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+        .method {
+            background: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .url {
+            font-family: monospace;
+            color: #007bff;
+            font-weight: bold;
+        }
+        .status {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .test-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-btn:hover {
+            background: #218838;
+        }
+        .response {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FSL Callback Server</h1>
+        <p>Server đang chạy và sẵn sàng xử lý requests!</p>
+        
+        <h2>📡 Available Endpoints</h2>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/api/app/fslCallback</span>
+            <span class="status">✅ Active</span>
+            <p>FSL Callback endpoint - trả về redirectUrl</p>
+            <button class="test-btn" onclick="testEndpoint('/api/app/fslCallback')">Test Endpoint</button>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/health</span>
+            <span class="status">✅ Active</span>
+            <p>Health check endpoint - kiểm tra trạng thái server</p>
+            <button class="test-btn" onclick="testEndpoint('/health')">Test Endpoint</button>
+        </div>
+        
+        <div id="response" class="response"></div>
+        
+        <h2>🔧 Configuration</h2>
+        <p>Server được deploy trên Netlify và sử dụng Netlify Functions để xử lý API requests.</p>
+        
+        <h2>📊 Status</h2>
+        <p><span class="status">🟢 Online</span> - Server đang hoạt động bình thường</p>
+    </div>
+
+    <script>
+        async function testEndpoint(endpoint) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.style.display = 'block';
+            responseDiv.textContent = 'Testing...';
+            
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                responseDiv.innerHTML = `
+<strong>${endpoint}</strong>
+Status: ${response.status}
+Response:
+${JSON.stringify(data, null, 2)}
+                `;
+            } catch (error) {
+                responseDiv.innerHTML = `
+<strong>${endpoint}</strong>
+Error: ${error.message}
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

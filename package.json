@@ -1,0 +1,28 @@
+{
+  "name": "fsl-callback-server",
+  "version": "1.0.0",
+  "description": "Simple server for FSL callback API endpoint",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'No build step required'",
+    "deploy": "netlify deploy --prod",
+    "dev:netlify": "netlify dev"
+  },
+  "keywords": ["fsl", "callback", "api", "server", "netlify"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "netlify-cli": "^17.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
